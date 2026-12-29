@@ -1,3 +1,14 @@
+<template>
+  <Html lang="id">
+    <main>
+      <div class="lindungihutan">
+        <slot />
+      </div>
+    </main>
+  </Html>
+</template>
+
+<style>
 :root {
   --bg: #f4f6f1;
   --surface: #ffffff;
@@ -29,7 +40,14 @@ body {
   padding: 0;
   background-color: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -149,7 +167,10 @@ select {
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.05s ease;
 }
 
 .btn:hover:not(:disabled) {
@@ -440,3 +461,4 @@ select {
   color: var(--text-muted);
   margin: 0;
 }
+</style>
