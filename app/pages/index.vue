@@ -101,7 +101,7 @@ async function openCamera() {
       await videoRef.value.play();
     }
     setFeedback(
-      'Arahkan kamera ke patokan dan bibit jati, lalu tekan "Ambil Foto".',
+      'Arahkan kamera ke patokan dan bibit , lalu tekan "Ambil Foto".',
     );
   } catch {
     isCameraOpen.value = false;
@@ -464,7 +464,7 @@ function resetSession() {
   <main class="app-shell">
     <header class="app-header">
       <div>
-        <h1 class="app-title">Monitor Tinggi Bibit Jati</h1>
+        <h1 class="app-title">Monitor Tinggi Bibit</h1>
         <p class="app-subtitle">
           MVP pengukuran tinggi berbasis foto, patokan referensi &amp; OpenCV.js
         </p>
@@ -531,8 +531,8 @@ function resetSession() {
           />
           <div v-else class="stage-placeholder">
             <strong>Belum ada foto</strong>
-            Ambil foto barisan bibit jati beserta 1 patokan tinggi yang
-            diketahui, atau pilih foto dari galeri.
+            Ambil foto barisan bibit beserta 1 patokan tinggi yang diketahui,
+            atau pilih foto dari galeri.
           </div>
         </div>
 
