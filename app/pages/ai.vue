@@ -3,6 +3,7 @@ import type {
   AiDetection,
   AiTreeMeasurement,
   ClassOrder,
+  ModelVersion,
 } from "~/composables/useOnnxDetector";
 import type {
   InteractionMode,
@@ -11,9 +12,12 @@ import type {
 } from "~/types/measurement";
 
 const {
+  activeVersion: activeModelVersion,
   status: onnxStatus,
   errorMessage: onnxError,
   activeBackend,
+  changeModelVersion,
+  resetSession: resetOnnxSession,
   loadModel,
   detectImage,
 } = useOnnxDetector();
@@ -76,6 +80,37 @@ onMounted(() => {
     );
   });
 });
+
+const updateModel = async (version: ModelVersion) => {
+  try {
+    setFeedback(`Memuat model ${version.toUpperCase()}...`);
+    await changeModelVersion(version);
+    ajirDetections.value = [];
+    measurements.value = measurements.value.filter((item) => item.source === "manual");
+    renderCanvas();
+    setFeedback(`Model ${version.toUpperCase()} siap digunakan.`);
+  } catch (err: any) {
+    setFeedback(
+      err?.message ||
+        `Gagal memuat model ${version.toUpperCase()}. Anda tetap dapat memakai mode manual.`,
+      "warning",
+    );
+  }
+};
+
+const handleResetOnnxSession = async () => {
+  await resetOnnxSession();
+  ajirDetections.value = [];
+  measurements.value = measurements.value.filter((item) => item.source === "manual");
+  renderCanvas();
+  setFeedback("Session model ONNX di-reset. Memuat ulang model...");
+  try {
+    await loadModel();
+    setFeedback(`Model ${activeModelVersion.value.toUpperCase()} siap digunakan.`);
+  } catch (err: any) {
+    setFeedback(err?.message || "Gagal memuat ulang model ONNX.", "warning");
+  }
+};
 
 onBeforeUnmount(() => {
   stopCamera();
@@ -500,10 +535,45 @@ function resetSession() {
   <main class="app-shell">
     <header class="app-header">
       <div>
-        <h1 class="app-title">Monitor Tinggi Bibit (AI v1)</h1>
+        <h1 class="app-title">Monitor Tinggi Bibit (AI)</h1>
         <p class="app-subtitle">
           Deteksi objek bibit &amp; ajir otomatis menggunakan ONNX Runtime Web
         </p>
+
+        <div class="stage-toolbar" style="margin-top: 10px; margin-bottom: 0">
+          <button
+            type="button"
+            :disabled="onnxStatus === 'loading'"
+            :class="['btn btn-sm', { 'btn-primary': activeModelVersion === 'v1' }]"
+            @click="updateModel('v1')"
+          >
+            Model V1
+          </button>
+          <button
+            type="button"
+            :disabled="onnxStatus === 'loading'"
+            :class="['btn btn-sm', { 'btn-primary': activeModelVersion === 'v2' }]"
+            @click="updateModel('v2')"
+          >
+            Model V2
+          </button>
+          <button
+            type="button"
+            :disabled="onnxStatus === 'loading'"
+            :class="['btn btn-sm', { 'btn-primary': activeModelVersion === 'v3' }]"
+            @click="updateModel('v3')"
+          >
+            Model V3
+          </button>
+          <button
+            type="button"
+            :disabled="onnxStatus === 'loading'"
+            class="btn btn-sm"
+            @click="handleResetOnnxSession"
+          >
+            Reset Session Model
+          </button>
+        </div>
       </div>
       <div
         class="status-badge"
